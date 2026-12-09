@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Platzhalter-Logo bis zum echten Logo -->
+  <rect width="512" height="512" rx="112" fill="#1a1f3d"/>
+  <circle cx="400" cy="120" r="6" fill="#f2b56b"/>
+  <circle cx="440" cy="190" r="4" fill="#f2b56b"/>
+  <circle cx="110" cy="110" r="5" fill="#f2b56b"/>
+  <path d="M300 96a170 170 0 1 0 116 290A150 150 0 0 1 300 96z" fill="#f2b56b"/>
+  <text x="300" y="345" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-size="150" font-weight="700" fill="#ebe8f6" text-anchor="middle">Q</text>
+  <text x="370" y="250" font-family="Arial, sans-serif" font-size="56" font-weight="700" fill="#ebe8f6">z</text>
+  <text x="405" y="205" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#ebe8f6">z</text>
+</svg>

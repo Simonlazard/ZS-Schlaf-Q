@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f1226">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Schlaf-Q">
+  <title>ZS-Schlaf-Q</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="night">
+  <header class="topbar">
+    <button class="brand" data-go="home" aria-label="Start">
+      <img src="icons/icon.svg" alt="" width="34" height="34">
+      <span>ZS-Schlaf-Q</span>
+    </button>
+    <nav>
+      <button data-go="log" aria-label="Protokoll">📊</button>
+      <button data-go="settings" aria-label="Einstellungen">⚙️</button>
+    </nav>
+  </header>
+
+  <div id="support" class="banner" hidden></div>
+
+  <main>
+    <!-- Start: Rolle wählen -->
+    <section id="screen-home" class="screen">
+      <div class="hero">
+        <img src="icons/icon.svg" alt="" width="96" height="96">
+        <h1>ZS-Schlaf-Q</h1>
+        <p class="muted">Das Babyphone für iPad und Handy – direkt im WLAN, ohne Server.</p>
+      </div>
+      <p class="center">Was soll dieses Gerät sein?</p>
+      <div class="choices">
+        <button id="choose-baby" class="choice">
+          <span class="choice-icon">🛏️</span>
+          <strong>Baby-Station</strong>
+          <small>Liegt neben dem Baby und hört zu (z. B. iPad)</small>
+        </button>
+        <button id="choose-parent" class="choice">
+          <span class="choice-icon">📱</span>
+          <strong>Eltern-Station</strong>
+          <small>Kommt in die Hosentasche und schlägt Alarm</small>
+        </button>
+      </div>
+      <p class="muted small center">Ersetzt keine Aufsicht und kein zertifiziertes Babyphone. Es werden keine Aufnahmen gespeichert.</p>
+    </section>
+
+    <!-- Baby-Station -->
+    <section id="screen-baby" class="screen" hidden>
+      <div id="baby-off">
+        <h2>🛏️ Baby-Station</h2>
+        <div class="card">
+          <p>Zimmer: <strong id="baby-room-label"></strong> <button class="link" data-go="settings">ändern</button></p>
+          <ol class="steps">
+            <li>Gerät neben das Kinderbett legen, etwa 1 m entfernt.</li>
+            <li><strong>Ladekabel anschließen.</strong></li>
+            <li>„Starten“ tippen und das Mikrofon erlauben.</li>
+            <li>Danach das Eltern-Handy koppeln.</li>
+          </ol>
+          <button id="btn-baby-start" class="btn primary big">▶ Baby-Station starten</button>
+        </div>
+        <button class="btn ghost" data-go="home">↩ Andere Rolle wählen</button>
+      </div>
+
+      <div id="baby-on" hidden>
+        <div id="baby-panel" class="card status-panel">
+          <div id="baby-state-icon" class="state-icon"></div>
+          <div id="baby-state-text" class="state-text"></div>
+          <div id="baby-state-sub" class="muted"></div>
+          <div class="meter" title="Lautstärke im Zimmer">
+            <div id="baby-meter-fill" class="meter-fill"></div>
+            <div id="baby-meter-mark" class="meter-mark" title="Ab hier gilt es als laut"></div>
+          </div>
+          <div id="baby-detect" class="small muted"></div>
+        </div>
+
+        <button id="btn-baby-pair" class="btn primary big">📲 Eltern-Gerät koppeln</button>
+
+        <div class="card">
+          <h3>Verbundene Eltern-Geräte</h3>
+          <ul id="baby-parents" class="plain"></ul>
+          <p id="baby-battery" class="small"></p>
+        </div>
+
+        <div class="row">
+          <button id="btn-noise" class="btn"></button>
+          <button id="btn-dark" class="btn">🌙 Bildschirm abdunkeln</button>
+        </div>
+        <button id="btn-baby-stop" class="btn danger">⏹ Baby-Station beenden</button>
+      </div>
+    </section>
+
+    <!-- Eltern-Station -->
+    <section id="screen-parent" class="screen" hidden>
+      <div id="parent-off">
+        <h2>📱 Eltern-Station</h2>
+        <div class="card">
+          <p>Name dieses Geräts: <strong id="parent-name-label"></strong> <button class="link" data-go="settings">ändern</button></p>
+          <ol class="steps">
+            <li>Erst die Baby-Station starten.</li>
+            <li>Hier „Starten“ tippen.</li>
+            <li>„Baby-Station koppeln“ tippen und die QR-Codes scannen.</li>
+          </ol>
+          <button id="btn-parent-start" class="btn primary big">▶ Eltern-Station starten</button>
+        </div>
+        <button class="btn ghost" data-go="home">↩ Andere Rolle wählen</button>
+      </div>
+
+      <div id="parent-on" hidden>
+        <p id="parent-hint" class="banner small" hidden>ℹ️ Testphase auf dem iPhone: Lass die Seite geöffnet und den Bildschirm an. Vibration ist im Browser nicht möglich, es wird geklingelt.</p>
+        <div id="rooms"></div>
+        <div id="rooms-empty" class="card center muted">Noch keine Baby-Station verbunden.</div>
+        <button id="btn-parent-pair" class="btn primary big">📷 Baby-Station koppeln</button>
+        <button id="btn-parent-stop" class="btn danger">⏹ Eltern-Station beenden</button>
+      </div>
+    </section>
+
+    <!-- Protokoll -->
+    <section id="screen-log" class="screen" hidden>
+      <h2>📊 Schlafprotokoll</h2>
+      <div class="card">
+        <h3>Aufwachen pro Nacht</h3>
+        <p id="log-summary" class="muted"></p>
+        <div id="chart" class="chart" role="group" aria-label="Aufwachen pro Nacht, letzte 7 Nächte"></div>
+        <p id="chart-detail" class="small chart-detail"></p>
+      </div>
+      <div class="card">
+        <h3>Ereignisse</h3>
+        <div id="log-list"></div>
+      </div>
+      <button id="btn-log-clear" class="btn ghost small">🗑 Protokoll löschen</button>
+    </section>
+
+    <!-- Einstellungen -->
+    <section id="screen-settings" class="screen" hidden>
+      <h2>⚙️ Einstellungen</h2>
+      <form id="settings-form" class="card" onsubmit="return false"></form>
+      <p class="muted small center"><span id="version"></span> · Alle Daten bleiben auf diesem Gerät.</p>
+    </section>
+  </main>
+
+  <!-- Kopplung -->
+  <dialog id="pair">
+    <div class="pair-head">
+      <h3 id="pair-title"></h3>
+      <button id="pair-close" class="btn ghost small" aria-label="Schließen">✖</button>
+    </div>
+    <div id="pair-body"></div>
+    <p id="pair-status" class="small"></p>
+  </dialog>
+
+  <!-- Alarm -->
+  <div id="alarm" hidden>
+    <div class="alarm-inner">
+      <div id="alarm-icon" class="alarm-icon">😭</div>
+      <div id="alarm-title" class="alarm-title">Baby ist wach!</div>
+      <div id="alarm-rooms" class="alarm-rooms"></div>
+      <div id="alarm-stage" class="small"></div>
+      <button id="alarm-ack" class="btn big">🤱 Ich kümmere mich</button>
+    </div>
+  </div>
+
+  <!-- Dunkel-Modus der Baby-Station -->
+  <div id="dark">
+    <div class="dark-info">
+      <div id="dark-status"></div>
+      <div class="small">Doppelt tippen zum Beenden</div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="vendor/jsQR.js"></script>
+  <script src="vendor/tf.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
